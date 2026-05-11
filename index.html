@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physique-Chimie Terminale Spé — M. Ackermann</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1A3C6E;
+  --navy-light: #2A5499;
+  --navy-dark: #122845;
+  --orange: #E67E22;
+  --orange-light: #F39C12;
+  --red: #C0392B;
+  --green: #1A6E3C;
+  --grey: #4A4A4A;
+  --bg: #F7F8FA;
+  --white: #FFFFFF;
+  --border: #E2E6EA;
+  --text: #1A1A2E;
+  --text-muted: #6B7280;
+  --chim-bg: #FEF3E2;
+  --chim-color: #92400E;
+  --phys-bg: #EFF6FF;
+  --phys-color: #1E40AF;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-badge {
+  background: var(--orange);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.logo-text {
+  color: white;
+  font-size: 15px;
+  font-weight: 500;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+nav a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s;
+}
+nav a:hover { color: white; background: rgba(255,255,255,0.1); }
+nav a.active { color: white; background: rgba(255,255,255,0.15); }
+.nav-cta {
+  background: var(--orange) !important;
+  color: white !important;
+  font-weight: 500;
+  margin-left: 6px;
+}
+.nav-cta:hover { background: var(--orange-light) !important; }
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 50%, var(--navy-light) 100%);
+  padding: 4rem 2rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(230,126,34,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 10%;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: center;
+}
+.hero-title {
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: white;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+.hero-title span { color: var(--orange); }
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 1.5rem;
+}
+.hero-meta {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+}
+.hero-stat-val {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: white;
+  line-height: 1;
+}
+.hero-stat-lbl {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.55);
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.hero-divider {
+  width: 1px;
+  background: rgba(255,255,255,0.2);
+  height: 40px;
+  align-self: center;
+}
+.hero-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.15s;
+  cursor: pointer;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+}
+.btn-orange {
+  background: var(--orange);
+  color: white;
+}
+.btn-orange:hover { background: var(--orange-light); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-ghost {
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.18); }
+.hero-bac {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  min-width: 200px;
+  text-align: center;
+}
+.hero-bac-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 6px;
+}
+.hero-bac-date {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: white;
+}
+.hero-bac-sub {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 4px;
+}
+.countdown {
+  margin-top: 12px;
+  font-family: 'DM Mono', monospace;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--orange);
+  letter-spacing: 0.05em;
+}
+.countdown-lbl {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+/* ── MAIN ── */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+}
+
+/* ── ACTU ── */
+.actu-strip {
+  background: white;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.actu-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.actu-title-bar {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.actu-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
+.actu-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.actu-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+.actu-dot-lg {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.actu-text { font-size: 13px; color: var(--text); line-height: 1.4; }
+.actu-date { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+/* ── SECTION HEADERS ── */
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.section-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ── CHAPITRES GRID ── */
+.chap-section { margin-bottom: 2.5rem; }
+.legend {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 20px;
+  display: inline-block;
+}
+.badge-chim { background: var(--chim-bg); color: var(--chim-color); }
+.badge-phys { background: var(--phys-bg); color: var(--phys-color); }
+
+.chap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.chap-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.chap-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--navy);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s;
+}
+.chap-card:hover::before { transform: scaleX(1); }
+.chap-card:hover {
+  border-color: var(--navy);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.chap-card.chim-card::before { background: var(--orange); }
+.chap-card.chim-card:hover { border-color: var(--orange); }
+.chap-num-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 8px;
+  font-family: 'DM Mono', monospace;
+  letter-spacing: 0.03em;
+}
+.chap-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+.chap-resources {
+  display: flex;
+  gap: 4px;
+}
+.res-pip {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+}
+
+/* ── RESSOURCES GRID ── */
+.res-section { margin-bottom: 2.5rem; }
+.res-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+.res-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.15s;
+  box-shadow: var(--shadow-sm);
+}
+.res-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  border-color: var(--navy);
+}
+.res-icon-wrap {
+  width: 42px; height: 42px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+}
+.res-card-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.res-card-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy-dark);
+  padding: 2rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+.footer-text { font-size: 13px; color: rgba(255,255,255,0.5); }
+.footer-link { color: rgba(255,255,255,0.7); text-decoration: none; margin: 0 8px; }
+.footer-link:hover { color: white; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-title { font-size: 1.8rem; }
+  .hero-bac { display: none; }
+  nav a:not(.nav-cta) { display: none; }
+  .header-inner { padding: 0 1rem; }
+  main { padding: 1.5rem 1rem; }
+  .hero { padding: 2rem 1rem; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.4s ease both; }
+.fade-up:nth-child(1) { animation-delay: 0.05s; }
+.fade-up:nth-child(2) { animation-delay: 0.1s; }
+.fade-up:nth-child(3) { animation-delay: 0.15s; }
+.fade-up:nth-child(4) { animation-delay: 0.2s; }
+.fade-up:nth-child(5) { animation-delay: 0.25s; }
+.fade-up:nth-child(6) { animation-delay: 0.3s; }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <span class="logo-badge">PC</span>
+      <span class="logo-text">Terminale Spé — M. Ackermann</span>
+    </a>
+    <nav>
+      <a href="#chapitres">Chapitres</a>
+      <a href="#ressources">Ressources</a>
+      <a href="#revisions">Révisions</a>
+      <a href="https://classroom.google.com" target="_blank" class="nav-cta btn">Classroom →</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1 class="hero-title">Physique-Chimie<br><span>Terminale Spécialité</span></h1>
+      <p class="hero-subtitle">M. B. Ackermann — Lycée Sainte-Marie de Chavagnes, Cannes — 2025/2026</p>
+      <div class="hero-meta">
+        <div class="hero-stat">
+          <span class="hero-stat-val">19</span>
+          <span class="hero-stat-lbl">chapitres</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-val">6h</span>
+          <span class="hero-stat-lbl">par semaine</span>
+        </div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-val">BO 2019</span>
+          <span class="hero-stat-lbl">programme</span>
+        </div>
+      </div>
+      <div class="hero-btns" style="margin-top: 1.5rem;">
+        <a class="btn btn-orange" href="https://classroom.google.com" target="_blank">Google Classroom →</a>
+        <a class="btn btn-ghost" href="#chapitres">Voir les chapitres</a>
+        <a class="btn btn-ghost" href="#revisions">Planning révisions</a>
+      </div>
+    </div>
+    <div class="hero-bac">
+      <div class="hero-bac-label">Épreuve bac</div>
+      <div class="hero-bac-date">16 juin 2026</div>
+      <div class="hero-bac-sub">Durée 3h30 — calculatrice autorisée</div>
+      <div class="countdown" id="countdown">—</div>
+      <div class="countdown-lbl">jours restants</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- Actualités -->
+  <div class="actu-strip">
+    <div class="actu-header">
+      <div class="actu-title-bar">
+        <span class="actu-dot" style="background:#C0392B"></span>
+        Actualités
+      </div>
+    </div>
+    <div class="actu-items">
+      <div class="actu-item fade-up">
+        <div class="actu-dot-lg" style="background:#C0392B"></div>
+        <div>
+          <div class="actu-text">Épreuve bac PC — mardi 16 juin 2026, 8h</div>
+          <div class="actu-date">Durée 3h30, calculatrice autorisée</div>
+        </div>
+      </div>
+      <div class="actu-item fade-up">
+        <div class="actu-dot-lg" style="background:#E67E22"></div>
+        <div>
+          <div class="actu-text">Ch18 en cours — Mécanique des fluides</div>
+          <div class="actu-date">Semaine du 11 mai 2026</div>
+        </div>
+      </div>
+      <div class="actu-item fade-up">
+        <div class="actu-dot-lg" style="background:#1A6E3C"></div>
+        <div>
+          <div class="actu-text">Planning de révisions disponible</div>
+          <div class="actu-date">Du 27 mai au 15 juin — sur Classroom</div>
+        </div>
+      </div>
+      <div class="actu-item fade-up">
+        <div class="actu-dot-lg" style="background:#1A3C6E"></div>
+        <div>
+          <div class="actu-text">Correction Ch17 thermodynamique disponible</div>
+          <div class="actu-date">Déposée sur Classroom</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chapitres -->
+  <section class="chap-section" id="chapitres">
+    <div class="section-header">
+      <h2 class="section-title">Programme — 19 chapitres</h2>
+      <div class="legend">
+        <div class="legend-item"><span class="badge badge-chim">Chimie</span></div>
+        <div class="legend-item"><span class="badge badge-phys">Physique</span></div>
+      </div>
+    </div>
+    <div class="chap-grid" id="chapGrid"></div>
+  </section>
+
+  <!-- Ressources -->
+  <section class="res-section" id="ressources">
+    <div class="section-header">
+      <h2 class="section-title">Ressources</h2>
+      <span class="section-sub">Tout ce qu'il faut pour réviser</span>
+    </div>
+    <div class="res-grid">
+      <a class="res-card" href="https://classroom.google.com" target="_blank">
+        <div class="res-icon-wrap" style="background:#E8F5E9;">📚</div>
+        <div>
+          <div class="res-card-title">Google Classroom</div>
+          <div class="res-card-desc">Cours, TP, devoirs, corrections — tout est là</div>
+        </div>
+      </a>
+      <a class="res-card" href="#" target="_blank">
+        <div class="res-icon-wrap" style="background:#FEF3E2;">🎧</div>
+        <div>
+          <div class="res-card-title">Podcasts NotebookLM</div>
+          <div class="res-card-desc">Un podcast de révision par chapitre</div>
+        </div>
+      </a>
+      <a class="res-card" href="#" target="_blank">
+        <div class="res-icon-wrap" style="background:#EFF6FF;">🃏</div>
+        <div>
+          <div class="res-card-title">Flashcards</div>
+          <div class="res-card-desc">Toutes les notions clés à mémoriser</div>
+        </div>
+      </a>
+      <a class="res-card" href="https://www.labolycee.org" target="_blank">
+        <div class="res-icon-wrap" style="background:#F3E8FF;">🔬</div>
+        <div>
+          <div class="res-card-title">Labolycée.org</div>
+          <div class="res-card-desc">Exercices et sujets bac par chapitre</div>
+        </div>
+      </a>
+      <a class="res-card" href="#revisions">
+        <div class="res-icon-wrap" style="background:#FEE2E2;">📋</div>
+        <div>
+          <div class="res-card-title">Planning révisions</div>
+          <div class="res-card-desc">Du 27 mai au 15 juin — semaine par semaine</div>
+        </div>
+      </a>
+      <a class="res-card" href="#" target="_blank">
+        <div class="res-icon-wrap" style="background:#ECFDF5;">⚡</div>
+        <div>
+          <div class="res-card-title">Animations interactives</div>
+          <div class="res-card-desc">Simulations pour visualiser les phénomènes</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Révisions -->
+  <section id="revisions" style="margin-bottom: 2.5rem;">
+    <div class="section-header">
+      <h2 class="section-title">Planning de révisions bac</h2>
+      <span class="section-sub">27 mai → 15 juin 2026</span>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+      <div style="background:white; border:1px solid var(--border); border-left: 4px solid #1A3C6E; border-radius: var(--radius-sm); padding: 1rem;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:8px;">Semaine 1 — 27-31 mai</div>
+        <div style="font-size:13px; color:var(--text); line-height:1.6;">
+          🔭 Mécanique (Ch8+9)<br>
+          🌍 Gravitation (Ch10+11)<br>
+          ⚡ Circuit RC (Ch12)<br>
+          🌊 Ondes (Ch4)
+        </div>
+      </div>
+      <div style="background:white; border:1px solid var(--border); border-left: 4px solid #1A6E3C; border-radius: var(--radius-sm); padding: 1rem;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:8px;">Semaine 2 — 3-6 juin</div>
+        <div style="font-size:13px; color:var(--text); line-height:1.6;">
+          ⚗️ Acide-base (Ch1+7)<br>
+          🧪 Titrage (Ch2+3)<br>
+          🔋 Électrochimie (Ch5+6)<br>
+          ☢️ Radio + Cinétique (Ch13+14)
+        </div>
+      </div>
+      <div style="background:white; border:1px solid var(--border); border-left: 4px solid #E67E22; border-radius: var(--radius-sm); padding: 1rem;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:8px;">Semaine 3 — 8-12 juin</div>
+        <div style="font-size:13px; color:var(--text); line-height:1.6;">
+          🧫 Synthèse org. (Ch15)<br>
+          🌡️ Thermodynamique (Ch17)<br>
+          💧 Fluides (Ch18)<br>
+          📝 Sujet blanc complet
+        </div>
+      </div>
+      <div style="background:white; border:1px solid var(--border); border-left: 4px solid #C0392B; border-radius: var(--radius-sm); padding: 1rem;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); margin-bottom:8px;">Dernière ligne droite — 15 juin</div>
+        <div style="font-size:13px; color:var(--text); line-height:1.6;">
+          🎯 Révision légère<br>
+          📖 Relecture formules<br>
+          😴 Sommeil suffisant !<br>
+          💪 Vous êtes prêts !
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p class="footer-text">
+    M. B. Ackermann — Physique-Chimie Terminale Spécialité — Lycée Sainte-Marie de Chavagnes, Cannes
+    <br style="margin-bottom: 8px;">
+    <a class="footer-link" href="https://classroom.google.com" target="_blank">Google Classroom</a>
+    <a class="footer-link" href="https://www.labolycee.org" target="_blank">Labolycée</a>
+    <a class="footer-link" href="https://eduscol.education.fr" target="_blank">Eduscol</a>
+  </p>
+</footer>
+
+<script>
+// Données chapitres
+const chapitres = [
+  {n:1, nom:"Transformations acide-base", type:"chim"},
+  {n:2, nom:"Méthodes physiques d'analyse", type:"chim"},
+  {n:3, nom:"Dosage par titrage", type:"chim"},
+  {n:4, nom:"Comportements ondulatoires", type:"phys"},
+  {n:5, nom:"Réactions spontanées et piles", type:"chim"},
+  {n:6, nom:"Réactions forcées et électrolyse", type:"chim"},
+  {n:7, nom:"Force des acides et des bases", type:"chim"},
+  {n:8, nom:"Cinématique", type:"phys"},
+  {n:9, nom:"Mouvements et 2ème loi de Newton", type:"phys"},
+  {n:10, nom:"Mouvements dans un champ uniforme", type:"phys"},
+  {n:11, nom:"Mouvements dans un champ gravitationnel", type:"phys"},
+  {n:12, nom:"Circuit RC", type:"phys"},
+  {n:13, nom:"Radioactivité", type:"chim"},
+  {n:14, nom:"Cinétique chimique", type:"chim"},
+  {n:15, nom:"Synthèse organique", type:"chim"},
+  {n:16, nom:"Lunette astronomique", type:"phys"},
+  {n:17, nom:"Thermodynamique — 1er principe", type:"phys"},
+  {n:18, nom:"Écoulement d'un fluide", type:"phys"},
+  {n:19, nom:"Effet photoélectrique", type:"phys"},
+];
+
+const pipColors = {
+  cours:     "#1A3C6E",
+  flashcard: "#E67E22",
+  quiz:      "#1A6E3C",
+  bac:       "#C0392B",
+};
+
+const grid = document.getElementById('chapGrid');
+chapitres.forEach(ch => {
+  const card = document.createElement('a');
+  card.href = "https://classroom.google.com";
+  card.target = "_blank";
+  card.className = `chap-card ${ch.type === 'chim' ? 'chim-card' : ''}`;
+  const badgeClass = ch.type === 'chim' ? 'badge-chim' : 'badge-phys';
+  const label = ch.type === 'chim' ? 'Chimie' : 'Physique';
+  card.innerHTML = `
+    <span class="chap-num-badge ${badgeClass}">Ch${ch.n} · ${label}</span>
+    <div class="chap-name">${ch.nom}</div>
+    <div class="chap-resources">
+      <div class="res-pip" style="background:${pipColors.cours}" title="Cours"></div>
+      <div class="res-pip" style="background:${pipColors.flashcard}" title="Flashcards"></div>
+      <div class="res-pip" style="background:${pipColors.quiz}" title="Quiz"></div>
+      <div class="res-pip" style="background:${pipColors.bac}" title="Sujet bac"></div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+// Compte à rebours
+function updateCountdown() {
+  const bac = new Date('2026-06-16T08:00:00');
+  const now = new Date();
+  const diff = Math.ceil((bac - now) / (1000 * 60 * 60 * 24));
+  const el = document.getElementById('countdown');
+  if (el) el.textContent = diff > 0 ? `J-${diff}` : diff === 0 ? 'Aujourd\'hui !' : 'Terminé';
+}
+updateCountdown();
+setInterval(updateCountdown, 60000);
+</script>
+</body>
+</html>
